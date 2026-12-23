@@ -4,98 +4,239 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moda Urbana | Tienda de ropa en Caracas</title>
-  <meta name="description" content="Tienda de ropa urbana en Caracas. Envíos a todo el país. Pide por WhatsApp.">
+  <title>Moda Urbana | Tienda de Ropa en Caracas</title>
+  <meta name="description" content="Tienda de ropa urbana en Caracas. Envíos a todo Venezuela. Pide por WhatsApp.">
   <meta property="og:title" content="Moda Urbana — Demo de OBDesign">
   <meta property="og:description" content="Web profesional en 48h. Haz clic para ver la demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://demo-tienda.orlandesing.workers.dev">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], display: ['Space Grotesk','sans-serif'], mono: ['JetBrains Mono','monospace'] } } }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; }
     .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.1); }
     .wa-float svg { width: 32px; height: 32px; fill: white; }
+    .card-lift { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
   </style>
 </head>
-<body class="bg-white text-slate-800 font-sans">
+<body class="bg-white text-slate-800">
 
-  <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-slate-100 z-50">
+  <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-indigo-100 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <span class="font-extrabold text-xl">👕 Moda Urbana</span>
-      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20ver%20productos"
-         class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Pedir por WhatsApp</a>
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xl">👕</div>
+        <div>
+          <p class="font-display font-extrabold text-indigo-800 leading-none">Moda Urbana</p>
+          <p class="text-[10px] text-slate-500 font-mono tracking-widest">STREETWEAR · VENEZUELA</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#productos" class="hover:text-indigo-600 transition">Productos</a>
+        <a href="#colecciones" class="hover:text-indigo-600 transition">Colecciones</a>
+        <a href="#contacto" class="hover:text-indigo-600 transition">Contacto</a>
+      </div>
+      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20ver%20productos" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-md shadow-indigo-500/20">Pedir por WhatsApp</a>
     </div>
   </header>
 
+  <!-- HERO COLLAGE -->
   <section class="bg-gradient-to-br from-indigo-50 to-white py-16 px-4">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Envíos a todo Venezuela</span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">Estilo urbano que marca tendencia</h1>
-        <p class="mt-4 text-slate-600 text-lg">Ropa moderna para hombres y mujeres. Pide por WhatsApp y recibe en tu puerta.</p>
+      <div data-aos="fade-right">
+        <span class="inline-flex items-center gap-2 bg-indigo-100 text-indigo-800 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+          <span class="w-2 h-2 bg-indigo-600 rounded-full"></span>
+          Envíos a todo Venezuela
+        </span>
+        <h1 class="font-display text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+          Estilo urbano <span class="text-indigo-600">que marca tendencia</span>
+        </h1>
+        <p class="mt-4 text-slate-600 text-lg">
+          Ropa moderna para hombres y mujeres. Pide fácil por WhatsApp y recibe en tu puerta.
+        </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
-             class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold shadow-md transition">Hacer pedido</a>
+          <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition">Hacer pedido</a>
           <a href="#productos" class="px-6 py-3 rounded-xl font-semibold border border-indigo-200 hover:bg-white transition">Ver productos</a>
         </div>
+        <div class="mt-8 flex gap-6 text-sm text-slate-500">
+          <div><p class="font-display text-2xl font-extrabold text-indigo-600">+2000</p>clientes</div>
+          <div><p class="font-display text-2xl font-extrabold text-indigo-600">24h</p>despacho</div>
+          <div><p class="font-display text-2xl font-extrabold text-indigo-600">4.9★</p>en reseñas</div>
+        </div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover" alt="Camiseta">
-        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Jeans">
-        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover" alt="Zapatillas">
-        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Hoodie">
+      <div class="grid grid-cols-2 gap-3" data-aos="fade-left">
+        <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=500" class="rounded-2xl w-full h-48 object-cover" alt="Ropa 1">
+        <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=500" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Ropa 2">
+        <img src="https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=500" class="rounded-2xl w-full h-48 object-cover" alt="Ropa 3">
+        <img src="https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&w=500" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Ropa 4">
       </div>
     </div>
   </section>
 
-  <section class="bg-gradient-to-br from-indigo-50 to-white py-16 px-4">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">Envíos a todo Venezuela</span>
-        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">Estilo urbano que marca tendencia</h1>
-        <p class="mt-4 text-slate-600 text-lg">Ropa moderna para hombres y mujeres. Pide por WhatsApp y recibe en tu puerta.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
-             class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold shadow-md transition">Hacer pedido</a>
-          <a href="#productos" class="px-6 py-3 rounded-xl font-semibold border border-indigo-200 hover:bg-white transition">Ver productos</a>
+  <!-- BANNER -->
+  <section class="bg-indigo-600 text-white py-4">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-center items-center gap-x-8 gap-y-2 text-sm font-semibold">
+      <span>🚚 Envíos a todo Venezuela</span>
+      <span>💳 Pago Móvil, Zelle, efectivo</span>
+      <span>🔄 Cambios gratis</span>
+      <span>⏱️ Despacho en 24h</span>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="max-w-6xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-indigo-600 font-mono text-xs tracking-widest">// PRODUCTOS</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Lo más vendido</h2>
+      <p class="text-slate-600 mt-2">Los favoritos de nuestros clientes</p>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in">
+        <div class="relative">
+          <img src="https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Camiseta" class="w-full h-56 object-cover">
+          <span class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">TOP</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold">Camiseta oversize</h3>
+          <p class="text-xs text-slate-500 mt-1">Varios colores</p>
+          <p class="mt-2 font-bold text-indigo-600">$15</p>
+          <a href="https://wa.me/584123211098?text=Quiero%20la%20camiseta%20oversize" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover" alt="Camiseta">
-        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Jeans">
-        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover" alt="Zapatillas">
-        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" class="rounded-2xl w-full h-48 object-cover mt-8" alt="Hoodie">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="50">
+        <div class="relative">
+          <img src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Jeans" class="w-full h-56 object-cover">
+          <span class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">TOP</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold">Jeans clásico</h3>
+          <p class="text-xs text-slate-500 mt-1">Tallas 28–38</p>
+          <p class="mt-2 font-bold text-indigo-600">$25</p>
+          <a href="https://wa.me/584123211098?text=Quiero%20el%20jeans%20clásico" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="100">
+        <div class="relative">
+          <img src="https://images.pexels.com/photos/1464625/pexels-photo-1464625.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Zapatillas" class="w-full h-56 object-cover">
+          <span class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">NUEVO</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold">Zapatillas urbanas</h3>
+          <p class="text-xs text-slate-500 mt-1">Unisex</p>
+          <p class="mt-2 font-bold text-indigo-600">$45</p>
+          <a href="https://wa.me/584123211098?text=Quiero%20las%20zapatillas" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="150">
+        <div class="relative">
+          <img src="https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hoodie" class="w-full h-56 object-cover">
+          <span class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">TOP</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-display font-bold">Hoodie premium</h3>
+          <p class="text-xs text-slate-500 mt-1">Varios colores</p>
+          <p class="mt-2 font-bold text-indigo-600">$35</p>
+          <a href="https://wa.me/584123211098?text=Quiero%20el%20hoodie" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">¿Buscas algo específico?</h2>
-    <p class="text-center text-slate-600 mt-2">Escríbenos y te ayudamos a encontrarlo</p>
-    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-slate-50 p-6 rounded-2xl border border-slate-100">
+  <!-- COLECCIONES -->
+  <section id="colecciones" class="bg-indigo-50 py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center" data-aos="fade-up">
+        <span class="text-indigo-600 font-mono text-xs tracking-widest">// COLECCIONES</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Elige tu estilo</h2>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <a href="https://wa.me/584123211098?text=Quiero%20ver%20la%20colección%20urbana" class="relative rounded-2xl overflow-hidden group card-lift" data-aos="fade-up">
+          <img src="https://images.pexels.com/photos/1124468/pexels-photo-1124468.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500" alt="Urbana">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+            <div>
+              <h3 class="font-display font-bold text-white text-2xl">Urbana</h3>
+              <p class="text-indigo-200 text-sm">Streetwear diario</p>
+            </div>
+          </div>
+        </a>
+        <a href="https://wa.me/584123211098?text=Quiero%20ver%20la%20colección%20casual" class="relative rounded-2xl overflow-hidden group card-lift" data-aos="fade-up" data-aos-delay="50">
+          <img src="https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500" alt="Casual">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+            <div>
+              <h3 class="font-display font-bold text-white text-2xl">Casual</h3>
+              <p class="text-indigo-200 text-sm">Fácil de combinar</p>
+            </div>
+          </div>
+        </a>
+        <a href="https://wa.me/584123211098?text=Quiero%20ver%20la%20colección%20deportiva" class="relative rounded-2xl overflow-hidden group card-lift" data-aos="fade-up" data-aos-delay="100">
+          <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&w=600" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500" alt="Deportiva">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+            <div>
+              <h3 class="font-display font-bold text-white text-2xl">Deportiva</h3>
+              <p class="text-indigo-200 text-sm">Para entrenar con estilo</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO -->
+  <section class="bg-indigo-950 text-white py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+      <p class="text-5xl">"</p>
+      <p class="text-xl md:text-2xl font-display font-medium mt-2">
+        Pedí un hoodie y unas zapatillas por WhatsApp y me llegó en 24 horas. La calidad es brutal y el servicio es súper atento.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold">A</div>
+        <div class="text-left">
+          <p class="font-bold text-sm">Andrés V.</p>
+          <p class="text-indigo-300 text-xs">Cliente desde 2023</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section id="contacto" class="max-w-3xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-indigo-600 font-mono text-xs tracking-widest">// CONTACTO</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">¿Buscas algo específico?</h2>
+      <p class="text-slate-600 mt-2">Escríbenos y te ayudamos a encontrarlo</p>
+    </div>
+    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100" data-aos="fade-up">
       <input type="hidden" name="_subject" value="Lead desde DEMO Tienda">
-      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-slate-200">
-      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg border border-slate-200">
-      <input type="text" name="producto" placeholder="¿Qué producto buscas?" class="w-full p-3 rounded-lg border border-slate-200">
-      <textarea name="mensaje" rows="3" placeholder="Talla, color, cantidad..." class="w-full p-3 rounded-lg border border-slate-200"></textarea>
-      <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition">Enviar consulta</button>
+      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <input type="text" name="producto" placeholder="¿Qué producto buscas?" class="w-full p-3 rounded-lg border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <textarea name="mensaje" rows="3" placeholder="Talla, color, cantidad..." class="w-full p-3 rounded-lg border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+      <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold transition">Enviar consulta</button>
     </form>
   </section>
 
-  <footer class="bg-slate-900 text-slate-300 py-8 text-center text-sm">
+  <footer class="bg-indigo-900 text-indigo-100 py-8 text-center text-sm">
     <p class="flex items-center justify-center gap-2 flex-wrap">
       <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
       <span>Design · Demo creada por <strong>OBDesign</strong></span>
     </p>
-    <p class="mt-1">¿Quieres una web así? <a href="https://wa.me/584123211098" class="text-indigo-400 underline">Escríbeme</a></p>
+    <p class="mt-1">¿Quieres una web así para tu tienda? <a href="https://wa.me/584123211098" class="text-indigo-300 underline">Escríbeme</a></p>
   </footer>
 
   <a href="https://wa.me/584123211098?text=Hola%20OBDesign,%20quiero%20una%20web%20como%20esta" target="_blank" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.348-.495.116-.198.058-.372-.03-.521-.086-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80 });</script>
 </body>
 </html>
